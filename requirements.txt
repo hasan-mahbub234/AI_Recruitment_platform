@@ -1,0 +1,35 @@
+# Core API
+fastapi==0.162.0
+uvicorn[standard]==0.54.0
+
+# Database and ORM
+SQLAlchemy[asyncio]==2.1.6
+alembic==1.20.1
+asyncpg==0.31.0
+
+# Validation and application settings
+pydantic[email]==2.14.2
+pydantic-settings
+
+# Background jobs and message broker
+celery[redis]==5.6.3
+redis==8.1.0
+
+# Authentication
+PyJWT[crypto]==2.15.1
+pwdlib[argon2]
+
+# S3-compatible object storage
+boto3==1.43.123
+
+# Testing
+pytest==9.2.0
+pytest-asyncio
+pytest-cov
+httpx==0.28.1
+
+# File uploads
+python-multipart
+
+# Linting / formatting
+ruff

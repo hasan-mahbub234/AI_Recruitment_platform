@@ -1,0 +1,1785 @@
+# AI Interview Tracker — Complete Product Blueprint & Roadmap-Aligned Development Plan
+
+I want us to approach this differently from a normal coding tutorial.
+
+From this point forward, imagine I am your client, and you are the lead backend and AI engineer responsible for building my product from scratch.
+
+I will give you the business requirements, explain how I expect the platform to work, define who will use it, and specify what I expect from the software.
+
+You will make the architectural and technical decisions, implement the system, and explain why you made those decisions.
+
+Our goal is not just to build an application that calls an LLM API. Our goal is to build a production-quality, multi-tenant AI Interview Platform that demonstrates the skills of a real AI Engineer.
+
+There is one important rule:
+
+We will develop this project progressively alongside your AI Engineering Roadmap.
+
+We won't implement RAG before learning RAG, agents before learning agents, or multimodal functionality before learning multimodal AI.
+
+We'll use the same project throughout the roadmap and continuously improve it.
+
+# PART 1 — Client requirements: What I want to build
+
+## 1. Product overview
+
+[AI SaaS Dashboard Design – Clean, Scalable UI for Smart Platform by Vegas Web - CRM & Automation on Dribbble](https://images.openai.com/static-rsc-4/9HlIoQ-tVxLHpAme4yJNiJNXEtBFuMVAd8rbW3ZZuLN59uihRnxYbkZx9Q8yNZ0XFEwdoilBCmCgEBmSiNggjboxF72tEEiDnFn7LZyDVxrwGZ-qmY0PQrZyUVu662nzQfjz23G478o3ekkgxm-kjusKKr2aufsIFS0ZfCEvVyE?purpose=inline)
+
+[dribbble.com](https://dribbble.com/shots/27017063-AI-SaaS-Dashboard-Design-Clean-Scalable-UI-for-Smart-Platform?utm_source=chatgpt.com)
+
+# AI Interview Tracker
+
+Multi-tenant AI-powered SaaS
+
+An intelligent recruitment and technical assessment platform that helps companies create job-specific assessments, evaluate candidates, conduct structured interviews, and analyze candidate performance.
+
+As your client, I want companies to use this platform to automate and improve their recruitment process.
+
+Currently, companies spend significant time:
+
+- Writing job descriptions.
+- Preparing assessment questions.
+- Reviewing hundreds of resumes.
+- Evaluating technical knowledge.
+- Scheduling interviews.
+- Taking interview notes.
+- Comparing candidates.
+- Preparing hiring reports.
+
+I want the platform to simplify these activities using traditional backend engineering, LLMs, RAG, AI agents, and multimodal AI.
+
+However, AI should assist recruiters and interviewers, not independently make final hiring decisions.
+
+## 2. Main business workflow
+
+This is how I expect the product to work.
+
+## Recruitment lifecycle
+
+1. Company registration
+
+   A company registers and creates its organization workspace.
+2. Job creation
+
+   A recruiter creates a job or uploads an existing job description.
+3. AI job analysis
+
+   AI extracts skills, experience, qualifications, responsibilities, and competencies.
+4. Assessment generation
+
+   AI generates a role-specific assessment:
+   - 10 multiple-choice questions.
+   - 10 written questions.
+   - Live interview questions.
+5. Candidate invitations
+
+   Recruiters invite candidates through email or a secure assessment link.
+6. Candidate assessment
+
+   Candidates complete the assessment within the configured time limit.
+7. Automated evaluation
+
+   Objective answers are graded automatically. Written answers receive AI-assisted evaluation with evidence and human review.
+8. Live interview
+
+   Interviewers conduct interviews using structured questions and evaluation rubrics.
+9. Interview monitoring
+
+   With informed candidate consent, the platform can capture approved camera feeds and flag unusual events for human review.
+10. Final hiring report
+
+    Recruiters receive assessment results, interview feedback, evidence, and a comparison of candidates.
+
+## 3. Main product modules
+
+I want these eight major business areas.
+
+[Organization filtering  in the Dashboard | WorkOS](https://images.openai.com/static-rsc-4/lQ4acVRkO1I82SWXrJztbIF5fkJ6hoNMD3fbeK6gftyKg73JaOsNSh8yFEVVFOMdcLagSMizyXwQvjUkMgNiTcCyeV25xAYEKgNEUAWkjrW10pqG0Ap0nzm5IC3SgqsCT-d3Iky6eOCrbTTXDtbWF_kI7lM7UNhOO88Cycob_W8?purpose=inline)
+
+1\. Organization Management
+
+Company workspaces, employee invitations, memberships, roles, and permissions.
+
+[Interview Management Platform - Case Study | Chromosis](https://images.openai.com/static-rsc-4/VeopxR7jAeapHZoo2OKzv4iLjezh0nEyt3k4FWsdplTmFxs5MT18IP_LM8DqChAv3iE8CzOS8JUvtkz5P_lciCJT69kLjboOwOvHeY_8UgePnHfUXh7EzuFA4LfYOeHjcYfA_y9RtbHFJq08ds68EBLVeLIj9Ee5wSE_tU3W3zY?purpose=inline)
+
+2\. Job Management
+
+Job descriptions, requirements, skills, experience levels, and hiring stages.
+
+[Haku – AI-Powered Resume & Job Application Assistant](https://images.openai.com/static-rsc-4/gdPBz9FspQ6MNjYbT3AlQKDeBJnVoGJ5-ApfyZYKFIdirpYc0N5ereP2pwGfnhxoggG-0f1rpSwczjMdOY5LAygnReEvRSBRcr0F7mmUj4BuJ2rW_ao8IRkkZJZadD5m6wqHRip4Jh85z9GmnVgaSF429qH2cmyBdFJaQtYZcqA?purpose=inline)
+
+3\. Document & Candidate Management
+
+Resume uploads, document parsing, candidate profiles, and job applications.
+
+[Ziexam AI – Next-Generation Online Examination System SaaS Platform by codezi](https://images.openai.com/static-rsc-4/o7TupKvPTgMilj23qUkhQPvlxsWCOo6i2kAr_HY4UQXJAJfhVgpdbz7ZAP0e4ni7GVCJIus5t8bIjlNTS8BAAP81YRoO_sijFuxM2Ikv-SmPZzHJsH5lBm_ySfPLk73d4mzj7HdyU2b4DYE6rXlPrH_jn5mMRnRRUkfRd4uZV0U?purpose=inline)
+
+4\. Assessment Management
+
+Assessment templates, generated questions, test scheduling, candidate attempts, and answers.
+
+[Executive Analytics Overview – CodeSignal Knowledge Base](https://images.openai.com/static-rsc-4/tdgDXXS5-mTh-wzaM-13bdc4yv6EIX9wFg0S-INelDfpiszA-uaxIqMoQAkxxtP12Dj2StxKfRNrezJumx6fcZilzOgRzRKdkEkhH8wTyoIge-0kusS4FtGJdfMehOgwIdo6BXJhAsowyqv9hjlHP-Qc0so7OpEfCxhfM4RVPKs?purpose=inline)
+
+5\. AI Evaluation
+
+Objective grading, written-answer evaluation, scoring rubrics, evidence, and reviewer decisions.
+
+[Emory Law Sees Early Success with Flo Recruit’s New Student Data Sharing](https://images.openai.com/static-rsc-4/yqKXeYWJ_DUU8cXnKlZNc6InIhTlv9z55AsoNf80EaBa5wjL-3zxzA5eWPdl1BwuWJxmn0Qvxq84kRqqU6t2q2kgoVF1Q5IG9t8fPLa2tz-I2BvZnatYoALnN9IQ2aVhBrWeAKmpQfLw7362ZdPZGZHotkfGhATwDmmTm3c7wWg?purpose=inline)
+
+6\. Interview Management
+
+Interview scheduling, participants, interview sessions, questions, notes, and feedback.
+
+[AI Surveillance & Camera Detection Solutions | Smart CCTV Analytics | Trinetra Systems](https://images.openai.com/static-rsc-4/T-3I8PrWL3-0-CYUMkMUOp7SHbG7BY6x4O17-XKKFxAFY7WNExG15cIgjoVyYhPlCsjtbR5_4yfPwS6vCldXgWWDNHr2VLmNf7AedSjvP5tNZkXxrC1fp_XQIygw8IW82uE3eJtkFrjNSdcGLRQbn9KI6APdiriX5oQF-MxXDVo?purpose=inline)
+
+7\. Interview Monitoring
+
+Consent, camera sessions, technical events, anomaly detection, evidence, and human review.
+
+[Recruitment KPIs - You cannot manage what you cannot measure](https://images.openai.com/static-rsc-4/gliC5afj-eeSpNFb8ZoVXSduXyYHBZIScS4UpNDM40E32qh7ZkhMr3rP23-CzKLKUL21TcTojQcVYTPShVdObaYBy89XkJoYIbl9tGcc_Ir82SnpM43vHRqlsJ3ZwZ01EoAs3gWf-heSjIijdP3UbE-nBDrI6mhxmnpEtwXaU64?purpose=inline)
+
+8\. Reporting & Analytics
+
+Recruitment pipeline, candidate comparisons, assessment performance, and company-level analytics.
+
+# PART 2 — User types and permissions
+
+I don't want a platform where every user has the same permissions.
+
+We need a proper multi-tenant authorization system.
+
+## 4. User types
+
+| User type            | Responsibilities                           |
+| -------------------- | ------------------------------------------ |
+| Platform Super Admin | Manage the SaaS platform                   |
+| Company Owner        | Own and configure a company workspace      |
+| Company Admin        | Manage company members and settings        |
+| Recruiter            | Create jobs and manage candidates          |
+| Hiring Manager       | Review candidates and hiring progress      |
+| Interviewer          | Conduct interviews and submit feedback     |
+| Candidate            | Complete assessments and attend interviews |
+
+### A. Platform Super Admin
+
+This is the owner/operator of our SaaS product.
+
+Capabilities:
+
+- View registered companies.
+- Manage platform accounts.
+- Suspend or activate companies.
+- Monitor system usage.
+- Monitor AI usage and costs.
+- Manage subscription plans.
+- Review platform-level logs.
+
+### B. Company Owner
+
+Capabilities:
+
+- Create a company workspace.
+- Invite employees.
+- Assign company roles.
+- Create jobs.
+- Manage assessments.
+- View company reports.
+- Configure company settings.
+
+### C. Company Admin
+
+Similar to Company Owner, but without ownership-transfer or certain billing privileges.
+
+### D. Recruiter
+
+Capabilities:
+
+- Create job postings.
+- Upload job descriptions.
+- Generate assessments.
+- Invite candidates.
+- Review resumes.
+- Monitor assessment progress.
+- View evaluation results.
+
+### E. Hiring Manager
+
+Capabilities:
+
+- View assigned jobs.
+- Review candidate profiles.
+- Compare candidates.
+- Review assessment results.
+- Participate in hiring decisions.
+
+### F. Interviewer
+
+Capabilities:
+
+- View assigned interviews.
+- Access interview questions.
+- Conduct interviews.
+- Submit feedback.
+- Evaluate technical and communication skills.
+
+### G. Candidate
+
+Candidates should have a separate experience.
+
+Capabilities:
+
+- Accept invitations.
+- Manage their candidate profile.
+- Upload resumes.
+- Take assessments.
+- Attend interviews.
+- View permitted results and application status.
+
+Candidates can initially access assessments through secure invitation links without requiring a full platform account. We can support full candidate accounts later.
+
+## 5. Important authorization decision
+
+I want you to distinguish between:
+
+- Authentication: Who are you?
+- Authorization: What are you allowed to do?
+- Tenant isolation: Which company's data can you access?
+
+I recommend:
+
+```
+User
+  |
+  | 1-to-many
+  |
+CompanyMembership
+  |
+  | many-to-1
+  |
+Company
+```
+
+A user may belong to multiple companies in the future.
+
+Therefore, I prefer a `company_memberships` table rather than permanently tying every user to one company through `users.company_id`.
+
+Use role-based access control, and enforce tenant isolation at the service/repository level, not just by hiding buttons in the frontend.
+
+# PART 3 — Complete database architecture
+
+This is one of the most important parts of the project.
+
+I don't want you to create database models randomly whenever a feature is needed. I want us to understand the entire business domain first.
+
+We'll define the expected data model, then implement it gradually.
+
+## 6. Database models
+
+I'll divide the models into business domains that match your existing `app/modules/` structure.
+
+### Module 1: Authentication
+
+Location: `app/modules/auth/`
+
+| Model                  | Purpose                                      |
+| ---------------------- | -------------------------------------------- |
+| User                   | Global user identity and account information |
+| RefreshToken           | Manage refresh tokens and revocation         |
+| PasswordResetToken     | Secure password recovery                     |
+| EmailVerificationToken | Verify email ownership                       |
+| InvitationToken        | Secure company or candidate invitations      |
+
+Authentication should support:
+
+- Registration.
+- Login.
+- Logout.
+- Access-token generation.
+- Refresh-token rotation.
+- Password reset.
+- Email verification.
+- Account activation/deactivation.
+
+### Module 2: Users
+
+Location: `app/modules/users/`
+
+| Model       | Purpose                                    |
+| ----------- | ------------------------------------------ |
+| User        | Name, email, password hash, account status |
+| UserProfile | Additional profile information             |
+| UserSession | Track active sessions and devices          |
+
+You already have the `User` model. Don't recreate it.
+
+### Module 3: Companies
+
+Location: `app/modules/companies/`
+
+| Model             | Purpose                        |
+| ----------------- | ------------------------------ |
+| Company           | Organization information       |
+| CompanyMembership | Connect users with companies   |
+| CompanyInvitation | Invitations to join a company  |
+| CompanySetting    | Company-specific configuration |
+| Subscription      | Subscription plan and status   |
+
+`CompanyMembership` should contain:
+
+- `user_id`
+- `company_id`
+- `role`
+- `status`
+- `joined_at`
+
+Roles should be defined using enums or a well-designed permission system.
+
+### Module 4: Jobs
+
+Location: `app/modules/jobs/`
+
+| Model          | Purpose                                |
+| -------------- | -------------------------------------- |
+| Job            | Main job posting                       |
+| JobRequirement | Required qualifications and experience |
+| JobSkill       | Skills associated with a job           |
+| JobCompetency  | Competencies used for assessment       |
+| JobStage       | Recruitment stages                     |
+
+Example:
+
+A company creates a job:
+
+```
+Job: Senior Python Developer
+
+Experience: 3–5 years
+
+Required skills:
+- Python
+- FastAPI
+- PostgreSQL
+- Redis
+- Docker
+
+Responsibilities:
+- Build REST APIs
+- Design scalable backend systems
+- Optimize database queries
+
+Competencies:
+- Problem solving
+- System design
+- Backend architecture
+- Communication
+```
+
+These structured requirements will later become important inputs for AI assessment generation.
+
+### Module 5: Documents
+
+Location: `app/modules/documents/`
+
+| Model                 | Purpose                                   |
+| --------------------- | ----------------------------------------- |
+| Document              | Original uploaded file metadata           |
+| DocumentVersion       | Different versions of a document          |
+| DocumentExtraction    | Extracted text and structured information |
+| DocumentProcessingJob | Track parsing and processing status       |
+
+Supported documents:
+
+- PDF resumes.
+- DOCX resumes.
+- Job descriptions.
+- Certificates.
+- Other relevant candidate documents.
+
+Keep actual files in object storage, not directly inside PostgreSQL.
+
+Your existing PDF and DOCX parsers will belong here.
+
+### Module 6: Candidates
+
+Location: `app/modules/candidates/`
+
+| Model                  | Purpose                          |
+| ---------------------- | -------------------------------- |
+| Candidate              | Candidate's identity and profile |
+| CandidateApplication   | Candidate applying for a job     |
+| CandidateExperience    | Previous work experience         |
+| CandidateEducation     | Educational background           |
+| CandidateSkill         | Extracted or verified skills     |
+| CandidateNote          | Recruiter notes                  |
+| CandidateStatusHistory | Track recruitment progress       |
+
+Important relationship:
+
+```
+Company
+   |
+   └── Job
+         |
+         └── CandidateApplication
+                   |
+                   └── Candidate
+```
+
+A candidate can apply for multiple jobs, including jobs at different companies.
+
+Keep the candidate's global identity separate from the company-specific application.
+
+### Module 7: Assessments
+
+Location: `app/modules/assessments/`
+
+This is one of our most important business modules.
+
+| Model                   | Purpose                                   |
+| ----------------------- | ----------------------------------------- |
+| AssessmentTemplate      | Reusable assessment configuration         |
+| Assessment              | Assessment assigned to a job or candidate |
+| Question                | Individual assessment question            |
+| QuestionOption          | Multiple-choice options                   |
+| AssessmentSection       | MCQ, written, or other sections           |
+| AssessmentAttempt       | Candidate's attempt                       |
+| Answer                  | Candidate's submitted answer              |
+| AssessmentResult        | Overall assessment result                 |
+| QuestionResult          | Per-question evaluation                   |
+| AssessmentGenerationRun | Track AI generation attempts              |
+
+Example:
+
+```
+Assessment
+  |
+  ├── Section 1: MCQ
+  |     └── 10 Questions
+  |
+  ├── Section 2: Written
+  |     └── 10 Questions
+  |
+  └── Section 3: Live Interview
+        └── Interview Question Set
+```
+
+Each question should have:
+
+- Question text.
+- Question type.
+- Difficulty.
+- Topic.
+- Associated competency.
+- Maximum score.
+- Evaluation criteria.
+- Reference answer or expected concepts, where appropriate.
+
+For MCQs, store the options and correct answer securely. Never expose correct answers through candidate-facing API responses.
+
+### Module 8: Interviews
+
+Location: `app/modules/interviews/`
+
+| Model                | Purpose                         |
+| -------------------- | ------------------------------- |
+| Interview            | Main interview record           |
+| InterviewParticipant | Interviewers and candidates     |
+| InterviewSchedule    | Interview date and duration     |
+| InterviewSession     | Actual interview session        |
+| InterviewQuestion    | Questions used during interview |
+| InterviewResponse    | Candidate responses             |
+| InterviewFeedback    | Interviewer's evaluation        |
+| EvaluationRubric     | Standardized scoring criteria   |
+| InterviewEvent       | Important session events        |
+
+Interviewers should be able to evaluate:
+
+- Technical knowledge.
+- Problem-solving ability.
+- Communication.
+- Practical experience.
+- Role-specific competencies.
+
+### Module 9: Monitoring
+
+I would introduce this as an extension of your existing interview module, rather than creating a new top-level module immediately.
+
+| Model             | Purpose                                |
+| ----------------- | -------------------------------------- |
+| MonitoringConsent | Candidate's monitoring consent         |
+| CameraDevice      | Registered camera/device metadata      |
+| MonitoringSession | Active monitoring session              |
+| MonitoringEvent   | Detected technical or behavioral event |
+| EvidenceAsset     | Reference to stored evidence           |
+| HumanReview       | Reviewer's decision and comments       |
+
+Examples of events:
+
+- Camera disconnected.
+- Secondary camera unavailable.
+- Face not detected.
+- Multiple faces detected.
+- Unexpected movement.
+- Possible off-screen activity.
+
+Important client requirement: These events are indicators for human review, not proof of cheating. We must provide clear notice, consent, appropriate accessibility accommodations, secure evidence handling, and retention limits. No candidate should be rejected solely because of a computer-vision flag.
+
+### Module 10: AI infrastructure
+
+I want a shared AI infrastructure layer rather than embedding LLM logic inside every service.
+
+Initially, keep this in `app/core/` or an appropriate AI service package. Later, once the AI functionality grows, we can extract it into a dedicated module.
+
+| Model              | Purpose                      |
+| ------------------ | ---------------------------- |
+| AIModelConfig      | Model/provider configuration |
+| PromptTemplate     | Reusable prompt definitions  |
+| PromptVersion      | Prompt version history       |
+| AIGenerationRun    | Track each AI operation      |
+| AIUsageRecord      | Tokens, latency and cost     |
+| AIEvaluationRecord | AI quality evaluation        |
+| AIJob              | Asynchronous AI task status  |
+
+These models become especially important once we start working with LLM APIs, RAG, agents, and LLMOps.
+
+### Module 11: Cross-cutting infrastructure
+
+| Model           | Purpose                              |
+| --------------- | ------------------------------------ |
+| AuditLog        | Record important user/system actions |
+| Notification    | In-app notifications                 |
+| EmailLog        | Track transactional emails           |
+| WebhookEndpoint | Company webhook configuration        |
+| WebhookDelivery | Track webhook delivery attempts      |
+
+These are supporting capabilities, not all MVP requirements.
+
+## 7. Database relationship overview
+
+Here is the high-level relationship map I want us to work toward.
+
+\#chatgpt-mermaid-\_r_hj\_{font-family:-apple-system-body,ui-sans-serif,-apple-system,system-ui,"Segoe UI",Helvetica,"Apple Color Emoji",Arial,sans-serif,"Segoe UI Emoji","Segoe UI Symbol";font-size:16px;fill:rgb(237, 237, 237);}@keyframes edge-animation-frame{from{stroke-dashoffset:0;}}@keyframes dash{to{stroke-dashoffset:0;}}#chatgpt-mermaid-\_r_hj\_ .edge-animation-slow{stroke-dasharray:9,5!important;stroke-dashoffset:900;animation:dash 50s linear infinite;stroke-linecap:round;}#chatgpt-mermaid-\_r_hj\_ .edge-animation-fast{stroke-dasharray:9,5!important;stroke-dashoffset:900;animation:dash 20s linear infinite;stroke-linecap:round;}#chatgpt-mermaid-\_r_hj\_ .error-icon{fill:rgb(48, 48, 48);}#chatgpt-mermaid-\_r_hj\_ .error-text{fill:rgb(237, 237, 237);stroke:rgb(237, 237, 237);}#chatgpt-mermaid-\_r_hj\_ .edge-thickness-normal{stroke-width:1px;}#chatgpt-mermaid-\_r_hj\_ .edge-thickness-thick{stroke-width:3.5px;}#chatgpt-mermaid-\_r_hj\_ .edge-pattern-solid{stroke-dasharray:0;}#chatgpt-mermaid-\_r_hj\_ .edge-thickness-invisible{stroke-width:0;fill:none;}#chatgpt-mermaid-\_r_hj\_ .edge-pattern-dashed{stroke-dasharray:3;}#chatgpt-mermaid-\_r_hj\_ .edge-pattern-dotted{stroke-dasharray:2;}#chatgpt-mermaid-\_r_hj\_ .marker{fill:rgb(175, 175, 175);stroke:rgb(175, 175, 175);}#chatgpt-mermaid-\_r_hj\_ .marker.cross{stroke:rgb(175, 175, 175);}#chatgpt-mermaid-\_r_hj\_ svg{font-family:-apple-system-body,ui-sans-serif,-apple-system,system-ui,"Segoe UI",Helvetica,"Apple Color Emoji",Arial,sans-serif,"Segoe UI Emoji","Segoe UI Symbol";font-size:16px;}#chatgpt-mermaid-\_r_hj\_ p{margin:0;}#chatgpt-mermaid-\_r_hj\_ .entityBox{fill:rgb(9, 23, 44);stroke:rgb(31, 78, 148);}#chatgpt-mermaid-\_r_hj\_ .relationshipLabelBox{fill:rgb(48, 48, 48);opacity:0.7;background-color:rgb(48, 48, 48);}#chatgpt-mermaid-\_r_hj\_ .relationshipLabelBox rect{opacity:0.5;}#chatgpt-mermaid-\_r_hj\_ .labelBkg{background-color:rgba(48, 48, 48, 0.5);}#chatgpt-mermaid-\_r_hj\_ .edgeLabel{background-color:rgb(0, 0, 0);}#chatgpt-mermaid-\_r_hj\_ .edgeLabel .label rect{fill:rgb(0, 0, 0);}#chatgpt-mermaid-\_r_hj\_ .edgeLabel .label text{fill:rgb(237, 237, 237);}#chatgpt-mermaid-\_r_hj\_ .edgeLabel .label{fill:rgb(31, 78, 148);font-size:14px;}#chatgpt-mermaid-\_r_hj\_ .label{font-family:-apple-system-body,ui-sans-serif,-apple-system,system-ui,"Segoe UI",Helvetica,"Apple Color Emoji",Arial,sans-serif,"Segoe UI Emoji","Segoe UI Symbol";color:rgb(237, 237, 237);}#chatgpt-mermaid-\_r_hj\_ .edge-pattern-dashed{stroke-dasharray:8,8;}#chatgpt-mermaid-\_r_hj\_ .node rect,#chatgpt-mermaid-\_r_hj\_ .node circle,#chatgpt-mermaid-\_r_hj\_ .node ellipse,#chatgpt-mermaid-\_r_hj\_ .node polygon{fill:rgb(9, 23, 44);stroke:rgb(31, 78, 148);stroke-width:1px;}#chatgpt-mermaid-\_r_hj\_ .relationshipLine{stroke:rgb(175, 175, 175);stroke-width:1px;fill:none;}#chatgpt-mermaid-\_r_hj\_ .marker{fill:none!important;stroke:rgb(175, 175, 175)!important;stroke-width:1;}#chatgpt-mermaid-\_r_hj\_ [data-look=neo].labelBkg{background-color:rgba(48, 48, 48, 0.5);}#chatgpt-mermaid-\_r_hj\_ .node .neo-node{stroke:rgb(31, 78, 148);}#chatgpt-mermaid-\_r_hj\_ [data-look="neo"].node rect,#chatgpt-mermaid-\_r_hj\_ [data-look="neo"].cluster rect,#chatgpt-mermaid-\_r_hj\_ [data-look="neo"].node polygon{stroke:url(#chatgpt-mermaid-\_r_hj\_-gradient);filter:drop-shadow( 1px 2px 2px rgba(185,185,185,1));}#chatgpt-mermaid-\_r_hj\_ [data-look="neo"].swimlane.cluster rect{filter:none;}#chatgpt-mermaid-\_r_hj\_ [data-look="neo"].node path{stroke:url(#chatgpt-mermaid-\_r_hj\_-gradient);stroke-width:1px;}#chatgpt-mermaid-\_r_hj\_ [data-look="neo"].node .outer-path{filter:drop-shadow( 1px 2px 2px rgba(185,185,185,1));}#chatgpt-mermaid-\_r_hj\_ [data-look="neo"].node .neo-line path{stroke:rgb(31, 78, 148);filter:none;}#chatgpt-mermaid-\_r_hj\_ [data-look="neo"].node circle{stroke:url(#chatgpt-mermaid-\_r_hj\_-gradient);filter:drop-shadow( 1px 2px 2px rgba(185,185,185,1));}#chatgpt-mermaid-\_r_hj\_ [data-look="neo"].node circle .state-start{fill:#000000;}#chatgpt-mermaid-\_r_hj\_ [data-look="neo"].icon-shape .icon{fill:url(#chatgpt-mermaid-\_r_hj\_-gradient);filter:drop-shadow( 1px 2px 2px rgba(185,185,185,1));}#chatgpt-mermaid-\_r_hj\_ [data-look="neo"].icon-shape .icon-neo path{stroke:url(#chatgpt-mermaid-\_r_hj\_-gradient);filter:drop-shadow( 1px 2px 2px rgba(185,185,185,1));}#chatgpt-mermaid-\_r_hj\_ :root{--mermaid-font-family:-apple-system-body,ui-sans-serif,-apple-system,system-ui,"Segoe UI",Helvetica,"Apple Color Emoji",Arial,sans-serif,"Segoe UI Emoji","Segoe UI Symbol";}USERCOMPANY_MEMBERSHIPCOMPANYJOBJOB_REQUIREMENTCANDIDATE_APPLICATIONCANDIDATEDOCUMENTASSESSMENTQUESTIONQUESTION_OPTIONASSESSMENT_ATTEMPTANSWERASSESSMENT_RESULTINTERVIEWINTERVIEW_PARTICIPANTINTERVIEW_SESSIONINTERVIEW_FEEDBACKMONITORING_SESSIONMONITORING_EVENTAUDIT_LOGjoinshasownsdefinesreceivessubmitsownsrequirescontainsoffershascontainsproducesprogresses_toincludescontainsreceivesmay_havegeneratesperformsscopes
+
+This is our target conceptual schema, not a requirement to create every table now.
+
+Some relationships will need additional constraints, association tables, and ownership rules when we implement them.
+
+# PART 4 — API functionality
+
+I want the backend to expose a clean REST API.
+
+Use a versioned prefix:
+
+```
+/api/v1/
+```
+
+## 8. API endpoint specification
+
+### Authentication
+
+| Method | Endpoint                |
+| ------ | ----------------------- |
+| POST   | `/auth/register`        |
+| POST   | `/auth/login`           |
+| POST   | `/auth/refresh`         |
+| POST   | `/auth/logout`          |
+| POST   | `/auth/forgot-password` |
+| POST   | `/auth/reset-password`  |
+| GET    | `/auth/me`              |
+| POST   | `/auth/verify-email`    |
+
+### Users and companies
+
+| Method | Endpoint                                    |
+| ------ | ------------------------------------------- |
+| GET    | `/users/me`                                 |
+| PATCH  | `/users/me`                                 |
+| GET    | `/companies`                                |
+| POST   | `/companies`                                |
+| GET    | `/companies/{company_id}`                   |
+| PATCH  | `/companies/{company_id}`                   |
+| POST   | `/companies/{company_id}/members`           |
+| GET    | `/companies/{company_id}/members`           |
+| PATCH  | `/companies/{company_id}/members/{user_id}` |
+| DELETE | `/companies/{company_id}/members/{user_id}` |
+
+### Jobs
+
+| Method | Endpoint                      |
+| ------ | ----------------------------- |
+| POST   | `/jobs`                       |
+| GET    | `/jobs`                       |
+| GET    | `/jobs/{job_id}`              |
+| PATCH  | `/jobs/{job_id}`              |
+| DELETE | `/jobs/{job_id}`              |
+| POST   | `/jobs/{job_id}/publish`      |
+| GET    | `/jobs/{job_id}/requirements` |
+
+### Documents
+
+| Method | Endpoint                              |
+| ------ | ------------------------------------- |
+| POST   | `/documents/upload`                   |
+| GET    | `/documents/{document_id}`            |
+| GET    | `/documents/{document_id}/status`     |
+| GET    | `/documents/{document_id}/extraction` |
+| DELETE | `/documents/{document_id}`            |
+
+### Candidates
+
+| Method | Endpoint                                |
+| ------ | --------------------------------------- |
+| POST   | `/candidates`                           |
+| GET    | `/candidates`                           |
+| GET    | `/candidates/{candidate_id}`            |
+| PATCH  | `/candidates/{candidate_id}`            |
+| POST   | `/jobs/{job_id}/applications`           |
+| GET    | `/jobs/{job_id}/applications`           |
+| GET    | `/applications/{application_id}`        |
+| PATCH  | `/applications/{application_id}/status` |
+
+### Assessments
+
+| Method | Endpoint                                    |
+| ------ | ------------------------------------------- |
+| POST   | `/jobs/{job_id}/assessments`                |
+| GET    | `/assessments/{assessment_id}`              |
+| PATCH  | `/assessments/{assessment_id}`              |
+| POST   | `/assessments/{assessment_id}/publish`      |
+| POST   | `/assessments/{assessment_id}/invite`       |
+| POST   | `/assessment-invitations/{token}/start`     |
+| GET    | `/assessment-attempts/{attempt_id}`         |
+| POST   | `/assessment-attempts/{attempt_id}/answers` |
+| POST   | `/assessment-attempts/{attempt_id}/submit`  |
+| GET    | `/assessment-attempts/{attempt_id}/result`  |
+
+### Interviews
+
+| Method | Endpoint                                    |
+| ------ | ------------------------------------------- |
+| POST   | `/applications/{application_id}/interviews` |
+| GET    | `/interviews`                               |
+| GET    | `/interviews/{interview_id}`                |
+| PATCH  | `/interviews/{interview_id}`                |
+| POST   | `/interviews/{interview_id}/participants`   |
+| POST   | `/interviews/{interview_id}/start`          |
+| POST   | `/interviews/{interview_id}/feedback`       |
+| GET    | `/interviews/{interview_id}/report`         |
+
+### Monitoring
+
+| Method | Endpoint                                        |
+| ------ | ----------------------------------------------- |
+| POST   | `/interviews/{interview_id}/monitoring/consent` |
+| POST   | `/interviews/{interview_id}/monitoring/start`   |
+| POST   | `/interviews/{interview_id}/monitoring/events`  |
+| POST   | `/interviews/{interview_id}/monitoring/stop`    |
+| GET    | `/interviews/{interview_id}/monitoring/events`  |
+| POST   | `/monitoring-events/{event_id}/review`          |
+
+### Reports
+
+| Method | Endpoint                                 |
+| ------ | ---------------------------------------- |
+| GET    | `/analytics/dashboard`                   |
+| GET    | `/analytics/jobs/{job_id}`               |
+| GET    | `/analytics/candidates/{candidate_id}`   |
+| GET    | `/analytics/assessments/{assessment_id}` |
+
+These are the intended capabilities, not a requirement to implement every endpoint immediately.
+
+For production, we will also need pagination, filtering, sorting, idempotency for critical operations, consistent error responses, and strict resource authorization.
+
+# PART 5 — Align the entire project with your AI Engineering Roadmap
+
+This is the most important part of the plan.
+
+I have retrieved your uploaded AI Engineering Roadmap Reordered and will use it as the source of truth.
+
+It contains 7 phases, 16 levels (0–15), and 286 learning sessions. We will follow its original order, not rearrange topics just because a feature looks interesting.&#x20;
+
+AI_Engineering_Roadmap_Reordered.txt
+
+
+
+The principle:
+
+Learn a level → understand the concepts → implement those concepts in our project → test them → document what you built → move to the next level.
+
+## Phase 1 — Foundations
+
+Level 0 completed as a learning level
+
+This phase builds our regular backend and AI integration foundation.
+
+### Level 0 — Software Engineering Fundamentals
+
+
+
+Learning completed
+
+Project implementation ongoing
+
+
+
+What you learned:
+
+- Python for AI Engineering.
+- HTTP, REST and JSON.
+- FastAPI.
+- PostgreSQL and persistence.
+- Git and collaboration.
+- AI-assisted software development.
+- Docker and deployment.
+- No-AI REST service capstone.
+
+What I want you to implement in this project:
+
+| Implementation           | Skills applied                        |
+| ------------------------ | ------------------------------------- |
+| User and Company models  | SQLAlchemy, relational modeling       |
+| Alembic migration        | Database migrations                   |
+| User and Company schemas | Pydantic, type hints                  |
+| Repository layer         | Database queries, abstraction         |
+| Service layer            | Business logic                        |
+| API routers              | FastAPI, REST                         |
+| Authentication           | HTTP, password hashing, JWT           |
+| Company authorization    | Dependencies, permissions             |
+| Automated tests          | Pytest, integration testing           |
+| Docker deployment        | Containers, environment configuration |
+
+Our immediate deliverable is a working backend foundation with user registration, authentication, company management, and tenant isolation.
+
+Important: Although Level 0 is completed as a learning level, we still need to bring this actual project to the engineering standard expected by its capstone. Having two database models and a migration does not yet mean the entire backend foundation is complete.
+
+### Level 1 — LLM 101
+
+What you learn:
+
+- What an LLM actually is.
+- Tokenization.
+- Embeddings, attention and transformers.
+- How LLMs learn.
+- Inference.
+- Sampling and generation parameters.
+- Reasoning models.
+- Context windows.
+- LLM capabilities and failure modes.
+- Model landscape.
+- Benchmarks and leaderboards.
+
+What I want implemented in our project:
+
+This is primarily a conceptual level. I don't want you to rush into building an AI feature yet.
+
+Create an AI architecture/design document for our platform.
+
+For example:
+
+```
+AI Interview Platform
+
+AI use cases:
+
+1. Job description analysis
+2. Resume information extraction
+3. Assessment question generation
+4. Written answer evaluation
+5. Interview question generation
+6. Interview transcript analysis
+7. Interview monitoring assistance
+
+For each use case:
+
+- What is the input?
+- What should the output look like?
+- Which model capabilities are needed?
+- What are the possible failure modes?
+- What happens when AI produces an incorrect result?
+```
+
+Skills you demonstrate:
+
+- Understanding model behavior.
+- Token estimation.
+- Context-window awareness.
+- Model selection.
+- Understanding hallucination.
+- Understanding model limitations.
+
+Deliverable: `docs/ai/ai-use-cases-and-model-selection.md`.
+
+### Level 2 — Working with LLM APIs (Orchestration)
+
+Now we start integrating actual LLM functionality.
+
+What you learn:
+
+- Calling LLM APIs.
+- System and user messages.
+- Conversation management.
+- Streaming.
+- Structured outputs.
+- Tool calling.
+- Retries and timeouts.
+- Async API calls.
+- Token usage and cost.
+- Tracing and orchestration frameworks.
+
+What I want implemented:
+
+Create the first AI service in the platform.
+
+```
+app/
+└── core/
+    └── ai/
+        ├── __init__.py
+        ├── client.py
+        ├── provider.py
+        ├── schemas.py
+        ├── exceptions.py
+        └── usage.py
+```
+
+This is a proposed addition to your existing architecture, not a reason to reorganize the rest of the project.
+
+Implement these features:
+
+1. Connect to an LLM provider.
+2. Send prompts and receive responses.
+3. Implement structured JSON outputs.
+4. Validate generated outputs with Pydantic.
+5. Add retry and timeout handling.
+6. Add streaming where useful.
+7. Track input tokens, output tokens, latency, and estimated cost.
+8. Separate provider-specific implementation from business services.
+
+First actual AI feature:
+
+Build a job description analysis endpoint.
+
+```
+POST /api/v1/ai/jobs/analyze
+```
+
+Input:
+
+```
+{
+  "job_description": "We are looking for a Senior Python Developer..."
+}
+```
+
+Expected structured output:
+
+```
+{
+  "job_title": "Senior Python Developer",
+  "experience_level": "Senior",
+  "required_skills": [
+    "Python",
+    "FastAPI",
+    "PostgreSQL"
+  ],
+  "responsibilities": [
+    "Build scalable APIs",
+    "Optimize database queries"
+  ]
+}
+```
+
+This is our first AI-powered functionality.
+
+Skills you demonstrate: LLM API integration, async execution, structured output, schema validation, retries, streaming, observability and cost tracking.
+
+### Level 3 — Prompt Engineering
+
+What you learn:
+
+- Prompt structure.
+- System instructions.
+- User instructions.
+- Few-shot prompting.
+- Zero-shot prompting.
+- Output constraints.
+- Prompt iteration.
+- Prompt injection awareness.
+- Prompt testing.
+
+What I want implemented:
+
+Now improve the job analysis feature and build assessment generation.
+
+Create reusable prompt templates:
+
+```
+app/
+└── modules/
+    └── assessments/
+        └── prompts/
+            ├── __init__.py
+            ├── job_analysis.py
+            ├── mcq_generation.py
+            ├── written_generation.py
+            └── interview_questions.py
+```
+
+Implement:
+
+- Generate 10 MCQs.
+- Generate 10 written questions.
+- Generate live interview questions.
+- Generate different difficulty levels.
+- Match questions with job competencies.
+- Require structured output.
+- Validate question counts and question types.
+- Version prompts.
+- Test prompts using representative job descriptions.
+
+Endpoints:
+
+```
+POST /api/v1/ai/assessments/generate
+POST /api/v1/ai/assessments/{id}/regenerate
+POST /api/v1/ai/assessments/{id}/validate
+```
+
+At this stage, generated questions should be saved as drafts and reviewed by a recruiter before publication.
+
+Skills you demonstrate: Prompt engineering, few-shot prompting, prompt design, output validation, prompt versioning and iterative testing.
+
+## Phase 2 — Retrieval
+
+### Level 4 — RAG (Retrieval-Augmented Generation)
+
+This is where our platform becomes more intelligent.
+
+What you learn:
+
+- Embeddings.
+- Vector databases.
+- Chunking.
+- Similarity search.
+- Retrieval.
+- Reranking.
+- Hybrid search.
+- RAG evaluation.
+- Advanced RAG.
+
+What I want implemented: AI-powered candidate knowledge retrieval.
+
+Our platform has documents such as:
+
+- Candidate resumes.
+- Job descriptions.
+- Technical documentation.
+- Company interview guidelines.
+- Assessment reference materials.
+
+I want the AI to retrieve relevant information instead of relying only on the model's internal knowledge.
+
+Example:
+
+A recruiter asks:
+
+> Does this candidate have the required experience for our Senior Python Developer position?
+
+The system should retrieve relevant candidate experience and job requirements, then generate an evidence-based comparison.
+
+Proposed architecture:
+
+```
+Document Upload
+      |
+      v
+Text Extraction
+      |
+      v
+Chunking
+      |
+      v
+Embedding Generation
+      |
+      v
+Vector Database
+      |
+      v
+Retriever
+      |
+      v
+Relevant Context
+      |
+      v
+LLM
+      |
+      v
+Evidence-Based Response
+```
+
+Add:
+
+- Document chunk storage.
+- Embedding generation.
+- Vector search.
+- Metadata filtering.
+- Hybrid retrieval.
+- Reranking.
+- Source citations.
+- Retrieval quality evaluation.
+
+Possible API endpoints:
+
+```
+POST /api/v1/knowledge/ingest
+POST /api/v1/knowledge/search
+POST /api/v1/ai/candidates/{id}/analyze
+POST /api/v1/ai/candidates/compare
+```
+
+Skills you demonstrate: Embeddings, vector search, chunking strategies, retrieval pipelines, reranking, hybrid search and grounded generation.
+
+## Phase 3 — Agentic Systems
+
+### Level 5 — AI Agents
+
+Now we start building autonomous, tool-using workflows.
+
+What you learn:
+
+- Agent loops.
+- ReAct.
+- Planning.
+- Tool calling.
+- State management.
+- Memory.
+- MCP.
+- Multi-agent systems.
+- LangGraph.
+- Failure recovery.
+
+What I want implemented: Recruitment Assistant Agent.
+
+I want a recruiter to provide a goal:
+
+> Prepare an assessment for the Senior Python Developer position and identify the candidates who should be invited.
+
+The agent should be able to:
+
+1. Retrieve the job details.
+2. Analyze job requirements.
+3. Retrieve relevant company assessment guidelines.
+4. Generate an assessment.
+5. Validate the assessment.
+6. Save the assessment as a draft.
+7. Ask for recruiter approval before invitations are sent.
+
+Possible tools:
+
+```
+get_job_details()
+analyze_job_description()
+search_candidate_documents()
+generate_assessment()
+validate_assessment()
+save_assessment_draft()
+invite_candidates()
+```
+
+The agent must have controlled permissions. Sending invitations and other consequential actions require human approval.
+
+I want us to start with a manually implemented agent loop before adopting LangGraph or another framework.
+
+Skills you demonstrate: Tool calling, agent loops, planning, state, memory, orchestration, MCP and controlled autonomy.
+
+### Level 6 — Context Engineering
+
+What you learn:
+
+- Context windows as a limited resource.
+- Context selection.
+- Context compression.
+- Memory management.
+- Long-running agent state.
+- Context rot.
+- Lost-in-the-middle problems.
+
+What I want implemented: Persistent recruitment-agent context.
+
+Our agent may need to work with:
+
+- A long job description.
+- Multiple resumes.
+- Company-specific requirements.
+- Previous assessment results.
+- Recruiter instructions.
+- Tool outputs.
+
+I want a system that intelligently decides which information should enter the model context.
+
+Implement:
+
+- Context construction.
+- Relevant history selection.
+- Context summarization.
+- Persistent agent state.
+- Token-budget management.
+- Retrieval-based context loading.
+- Memory boundaries between companies.
+
+Example:
+
+Instead of sending 50 resumes and all company documents to the LLM every time, retrieve only the information required for the current task.
+
+Skills you demonstrate: Context budgeting, memory architecture, summarization, state persistence and context optimization.
+
+## Phase 4 — Evaluation & Trust
+
+### Level 7 — LLM Evaluations
+
+What you learn:
+
+- Evaluation datasets.
+- Golden datasets.
+- Programmatic evaluation.
+- Human evaluation.
+- LLM-as-a-Judge.
+- Reference-based and reference-free evaluation.
+- Offline and online evaluation.
+- Benchmarking.
+
+What I want implemented: AI Quality Evaluation System.
+
+I don't want to trust AI-generated assessments simply because the output looks convincing.
+
+I want to measure:
+
+- Are generated questions relevant to the job?
+- Are questions technically correct?
+- Are MCQ answers unambiguous?
+- Are difficulty levels appropriate?
+- Are written answers evaluated consistently?
+- Does candidate analysis use actual evidence?
+
+Implement an evaluation pipeline.
+
+Example:
+
+```
+Generated Assessment
+        |
+        v
+Programmatic Validation
+        |
+        v
+LLM-Based Evaluation
+        |
+        v
+Human Review
+        |
+        v
+Approved / Rejected
+```
+
+Create:
+
+- Evaluation datasets.
+- Golden examples.
+- Evaluation criteria.
+- Evaluation results.
+- Model comparison reports.
+- Prompt regression tests.
+
+For written-answer scoring, compare AI evaluation with human-reviewed examples before using the system in production.
+
+Skills you demonstrate: Evaluation design, datasets, LLM-as-a-Judge, metrics, benchmarking and quality assurance.
+
+### Level 8 — AI Security
+
+What you learn:
+
+- Prompt injection.
+- Data leakage.
+- Sensitive information handling.
+- Tool security.
+- Access control.
+- LLM application vulnerabilities.
+- AI guardrails.
+- Security testing.
+
+What I want implemented: Secure AI Recruitment Platform.
+
+This platform handles extremely sensitive information:
+
+- Personal information.
+- Resumes.
+- Employment history.
+- Interview recordings.
+- Assessment responses.
+- Company documents.
+
+I expect security to be a core product requirement.
+
+Implement:
+
+1. Tenant isolation for all AI retrieval.
+2. Protection against prompt injection in uploaded documents.
+3. PII redaction where appropriate.
+4. Secure file access.
+5. Strict tool permissions.
+6. AI input and output validation.
+7. Audit logging.
+8. Retention and deletion policies.
+9. Consent and access controls for recordings.
+10. Protection against unauthorized model access.
+
+Also, AI-generated candidate assessments must be reviewed for bias and potentially discriminatory criteria. We should never use protected personal characteristics as hiring signals.
+
+Skills you demonstrate: AI threat modeling, prompt-injection defense, PII handling, authorization, guardrails, privacy and secure AI architecture.
+
+## Phase 5 — Production
+
+### Level 9 — AI System Design
+
+What you learn:
+
+- Designing scalable AI systems.
+- Latency and throughput.
+- Reliability.
+- Cost optimization.
+- Caching.
+- Queues.
+- Concurrency.
+- Model selection.
+- System architecture trade-offs.
+
+What I want implemented: Production-Ready AI Architecture.
+
+At this stage, our platform must handle multiple companies using it simultaneously.
+
+For example:
+
+- 100 companies.
+- Thousands of candidates.
+- Hundreds of assessment generations.
+- Many concurrent interview sessions.
+
+Implement:
+
+- Background processing.
+- Celery and Redis.
+- Task queues.
+- Database connection management.
+- Caching.
+- Rate limiting.
+- Concurrency controls.
+- AI provider abstraction.
+- Failure recovery.
+- Storage optimization.
+
+Our existing stack is a good starting point:
+
+```
+FastAPI
+   |
+   ├── PostgreSQL
+   |
+   ├── Redis
+   |
+   ├── Celery Workers
+   |
+   ├── Object Storage
+   |
+   └── LLM Providers
+```
+
+We will not introduce distributed infrastructure without a real requirement.
+
+Skills you demonstrate: System design, scalability, asynchronous architecture, caching, queue management, reliability and cost/performance trade-offs.
+
+### Level 10 — LLMOps: From Development to Production
+
+What you learn:
+
+- Model deployment.
+- Model gateways.
+- Provider routing.
+- Fallbacks.
+- Tracing.
+- Observability.
+- Usage tracking.
+- Cost monitoring.
+- Production evaluation.
+- Monitoring and alerting.
+
+What I want implemented: AI Operations Dashboard.
+
+As the SaaS operator, I want to know exactly how our AI system behaves.
+
+I want to track:
+
+| Metric            | Why                    |
+| ----------------- | ---------------------- |
+| Total requests    | Usage monitoring       |
+| Input tokens      | Input consumption      |
+| Output tokens     | Generation consumption |
+| Estimated cost    | Financial control      |
+| Average latency   | Performance            |
+| Error rate        | Reliability            |
+| Retry count       | Failure behavior       |
+| Model/provider    | Model usage            |
+| Evaluation scores | Quality monitoring     |
+
+Implement:
+
+- Centralized AI tracing.
+- Model/provider fallback.
+- Usage aggregation.
+- Cost dashboards.
+- Request-level logging.
+- Prompt/version tracking.
+- Production alerts.
+- Online evaluation.
+
+Skills you demonstrate: LLMOps, tracing, observability, provider routing, fallbacks, monitoring and production reliability.
+
+### Level 11 — Managed AI Platforms
+
+What you learn:
+
+- AWS Bedrock.
+- Google Vertex AI.
+- Azure AI Foundry.
+- Managed model hosting.
+- Managed retrieval.
+- Managed agent runtimes.
+- Build versus buy.
+- Portability and vendor lock-in.
+
+What I want implemented: Enterprise AI Provider Support.
+
+Initially, our platform may use a direct LLM provider API.
+
+Later, I want the ability to support:
+
+- Direct model providers.
+- AWS Bedrock.
+- Other managed AI platforms.
+- Hosted open-weight models.
+
+Build an abstraction layer so changing providers doesn't require rewriting assessment-generation business logic.
+
+Example:
+
+```
+AI Application
+      |
+      v
+Model Gateway
+      |
+      ├── Provider A
+      |
+      ├── AWS Bedrock
+      |
+      └── Hosted Open Models
+```
+
+Skills you demonstrate: Cloud AI platforms, provider abstraction, model portability, deployment choices and build-versus-buy decisions.
+
+## Phase 6 — Frontier & Proof
+
+### Level 12 — Multimodal 101: Beyond Text
+
+This is especially important for our interview monitoring functionality.
+
+What you learn:
+
+- Image understanding.
+- Vision models.
+- Audio processing.
+- Speech-to-text.
+- Text-to-speech.
+- Video understanding.
+- Multimodal inputs and outputs.
+- Real-time multimodal systems.
+
+What I want implemented: Multimodal Interview Monitoring.
+
+Now we can extend the interview system beyond text.
+
+I want:
+
+1. Primary webcam processing.
+2. Optional secondary camera/device integration.
+3. Face presence detection.
+4. Multiple-person detection.
+5. Camera disconnection detection.
+6. Audio transcription.
+7. Interview transcription.
+8. Timestamped event detection.
+9. Human review interface.
+
+Example:
+
+```
+Primary Camera ──────┐
+                     |
+Secondary Camera ────┤
+                     |
+Audio Stream ────────┤
+                     |
+                     v
+              Media Processing
+                     |
+                     v
+             Multimodal Models
+                     |
+                     v
+             Event Detection
+                     |
+                     v
+              Evidence Storage
+                     |
+                     v
+                Human Review
+```
+
+Do not treat gaze direction, movement, facial expression, or lack of eye contact as proof of dishonesty. These signals can be inaccurate and affected by disability, environment, camera placement and other factors.
+
+Use objective technical events and carefully validated observations, with candidate notice, consent and human review.
+
+Skills you demonstrate: Computer vision, audio processing, speech recognition, multimodal APIs, video pipelines and real-time processing.
+
+### Level 13 — Fine-Tuning
+
+What you learn:
+
+- When fine-tuning is appropriate.
+- Fine-tuning versus prompting versus RAG.
+- Training datasets.
+- Supervised fine-tuning.
+- LoRA and PEFT.
+- Model evaluation.
+- Deployment of adapted models.
+
+What I want implemented: Specialized Recruitment Model Experiment.
+
+I want us to investigate whether a specialized model could improve:
+
+- Technical question classification.
+- Skill extraction.
+- Assessment difficulty classification.
+- Structured answer evaluation.
+
+Start with a baseline model and compare its performance against a fine-tuned model.
+
+We should not fine-tune simply because it is possible. It must outperform a well-designed prompt or RAG solution enough to justify the additional cost and maintenance.
+
+Skills you demonstrate: Dataset preparation, fine-tuning, LoRA, PEFT, model comparison and post-training evaluation.
+
+### Level 14 — Projects
+
+What you learn:
+
+This level combines your previous skills into portfolio-quality applications.
+
+What I want implemented: Complete AI Interview Tracker SaaS.
+
+At this point, the application should include:
+
+- Multi-tenant SaaS architecture.
+- Secure authentication.
+- Job and candidate management.
+- Document processing.
+- RAG.
+- Assessment generation.
+- Recruitment agent.
+- Automated evaluation.
+- Multimodal interview support.
+- Production monitoring.
+- Deployment.
+
+I want you to produce:
+
+1. Complete GitHub repository.
+2. Architecture documentation.
+3. Database ER diagram.
+4. API documentation.
+5. AI architecture documentation.
+6. Evaluation reports.
+7. Deployment guide.
+8. Demo video.
+9. Technical case study.
+
+This project becomes one of your primary portfolio projects.
+
+## Phase 7 — Interview
+
+### Level 15 — GenAI / AI Engineer Interview Prep
+
+This level is about explaining the engineering decisions behind your application.
+
+I will act as an interviewer.
+
+I will ask questions such as:
+
+- Why did you choose PostgreSQL?
+- Why did you use RAG instead of sending entire documents to an LLM?
+- How does your retrieval pipeline work?
+- How do you prevent prompt injection?
+- How do you evaluate generated questions?
+- How do you prevent AI hallucinations?
+- How does your agent decide which tool to call?
+- How do you manage context?
+- How do you reduce token consumption?
+- How do you manage concurrent AI requests?
+- How would you scale the platform to 10,000 companies?
+- How do you handle provider failures?
+- How do you evaluate multimodal monitoring accuracy?
+
+What I want implemented:
+
+Create an engineering case study and prepare to defend every major technical decision.
+
+You should be able to explain the system without relying on an AI coding assistant.
+
+# PART 6 — Complete roadmap implementation matrix
+
+Here is the master tracking table.
+
+| Roadmap level            | What we implement in our project           |
+| ------------------------ | ------------------------------------------ |
+| 0. Software Engineering  | Backend foundation, CRUD, auth, deployment |
+| 1. LLM 101               | AI use-case and model-selection design     |
+| 2. LLM APIs              | First AI service and job analysis          |
+| 3. Prompt Engineering    | AI assessment generation                   |
+| 4. RAG                   | Candidate knowledge retrieval              |
+| 5. AI Agents             | Recruitment Assistant Agent                |
+| 6. Context Engineering   | Persistent agent context and memory        |
+| 7. LLM Evaluations       | AI quality evaluation pipeline             |
+| 8. AI Security           | Secure AI and tenant isolation             |
+| 9. AI System Design      | Scalable production architecture           |
+| 10. LLMOps               | AI observability and cost monitoring       |
+| 11. Managed AI Platforms | Multi-provider AI infrastructure           |
+| 12. Multimodal 101       | Video, audio and vision processing         |
+| 13. Fine-Tuning          | Specialized model experiments              |
+| 14. Projects             | Complete SaaS product and portfolio        |
+| 15. Interview Prep       | Technical defense and system design        |
+
+This is the implementation mapping I want us to maintain. The detailed roadmap topics and capstones remain the learning requirements; the project tasks are practical applications of those lessons.
+
+# PART 7 — Final backend architecture
+
+We will preserve your current modular architecture.
+
+I do not want to replace it with another folder structure.
+
+As functionality grows, we'll add files and packages only where they belong.
+
+Your existing project should evolve approximately like this:
+
+```
+backend/
+│
+├── app/
+│   ├── main.py
+│   │
+│   ├── core/
+│   │   ├── config.py
+│   │   ├── security.py
+│   │   ├── exceptions.py
+│   │   ├── logging.py
+│   │   └── dependencies.py
+│   │
+│   ├── database/
+│   │   ├── base.py
+│   │   ├── session.py
+│   │   └── init_db.py
+│   │
+│   ├── common/
+│   │   ├── enums.py
+│   │   ├── permissions.py
+│   │   ├── pagination.py
+│   │   └── responses.py
+│   │
+│   ├── modules/
+│   │   ├── auth/
+│   │   ├── users/
+│   │   ├── companies/
+│   │   ├── jobs/
+│   │   ├── documents/
+│   │   ├── candidates/
+│   │   ├── assessments/
+│   │   └── interviews/
+│   │
+│   └── utils/
+│
+├── migrations/
+├── tests/
+│   ├── unit/
+│   └── integration/
+│
+├── storage/
+├── docs/
+│   ├── architecture/
+│   ├── ai/
+│   ├── database/
+│   ├── api/
+│   └── evaluations/
+│
+├── Dockerfile
+├── docker-compose.yml
+├── alembic.ini
+├── requirements.txt
+└── README.md
+```
+
+The `core/ai/` infrastructure can be introduced when we reach Level 2. We don't need to create empty AI folders now.
+
+Also, a few architectural rules:
+
+1. Keep one canonical `User` model in `users`; authentication should use it rather than defining another user table.
+2. Keep `CompanyMembership` as the relationship between users and companies.
+3. Keep AI execution separate from business logic.
+4. Use background workers for long-running document and AI tasks.
+5. Keep candidate-facing APIs separate from recruiter-facing APIs where their permissions and exposed data differ.
+6. Every company-owned resource must have an enforceable tenant boundary.
+7. Never expose passwords, correct assessment answers, private prompts, or unauthorized interview evidence through API responses.
+
+# PART 8 — How we will actually develop it
+
+I want to divide development into deliverable milestones.
+
+These milestones are more detailed than the roadmap levels because some roadmap concepts will require several development tasks.
+
+## Project development milestones
+
+1. Milestone 1 — Backend foundation
+
+   Current milestone
+   - User and Company schemas.
+   - Company memberships.
+   - Repositories and services.
+   - Authentication.
+   - Authorization.
+   - Company CRUD.
+   - Tests.
+2. Milestone 2 — Recruitment foundation
+   - Jobs.
+   - Job requirements.
+   - Documents.
+   - Candidates.
+   - Candidate applications.
+   - Resume parsing.
+3. Milestone 3 — First AI integration
+   - LLM provider integration.
+   - Job description analysis.
+   - Structured outputs.
+   - Prompt engineering.
+   - AI usage tracking.
+4. Milestone 4 — AI assessment engine
+   - Question generation.
+   - Assessment templates.
+   - Assessment publishing.
+   - Candidate attempts.
+   - Answer submission.
+5. Milestone 5 — Knowledge and RAG
+   - Document chunking.
+   - Embeddings.
+   - Vector storage.
+   - Retrieval.
+   - Evidence-based candidate analysis.
+6. Milestone 6 — Recruitment agent
+   - Agent loop.
+   - Tools.
+   - Planning.
+   - Persistent state.
+   - Human approval.
+7. Milestone 7 — Evaluation and security
+   - AI evaluation datasets.
+   - Quality metrics.
+   - Security testing.
+   - Prompt injection defense.
+   - Privacy controls.
+8. Milestone 8 — Production architecture
+   - Celery.
+   - Redis.
+   - Observability.
+   - Cost monitoring.
+   - Model routing.
+   - Deployment.
+9. Milestone 9 — Multimodal interviews
+   - Webcam integration.
+   - Audio processing.
+   - Video processing.
+   - Event detection.
+   - Human review.
+10. Milestone 10 — Final product
+    - Fine-tuning experiments.
+    - Enterprise capabilities.
+    - Full system integration.
+    - Portfolio documentation.
+    - Interview preparation.
+
+# PART 9 — Our immediate next task
+
+We are currently here:
+
+Current position
+
+# Milestone 1 — Backend Foundation
+
+Level 0 application work · Alembic migration already completed
+
+Already completed
+
+- Project structure
+- User model
+- Company model
+- Initial Alembic migration
+
+Next implementation sequence
+
+- Finalize user/company relationships and membership design.
+- Create User Pydantic schemas.
+- Create Company Pydantic schemas.
+- Implement repositories.
+- Implement services.
+- Implement authentication.
+- Implement company APIs.
+- Implement permissions.
+- Write tests.
+
+We won't create all the database models listed in this blueprint immediately. We'll introduce them when their corresponding business functionality is ready.
+
+My first assignment to you as your client:
+
+Implement the User and Company foundation properly, including the company membership relationship. Your existing migration stays completed; if we change the database structure to introduce membership, we'll create a new migration for that change, not repeat the old one.
+
+For every feature, I expect you to understand:
+
+- What business problem does it solve?
+- Why does this database model exist?
+- Why does this API endpoint exist?
+- Where should its business logic live?
+- How should it handle failures?
+- How do we test it?
+- What security risks does it introduce?
+
+That's how I want you to learn software and AI engineering through this project.
+
+## Our working agreement
+
+Going forward, I'll act as the client and technical reviewer.
+
+You will act as the engineer.
+
+I will give you requirements, and we'll work through implementation one feature at a time. I'll explain concepts before asking you to use them. I'll review architectural decisions and code, and we won't move to the next roadmap level until you've completed the current learning requirements.
+
+The roadmap remains the learning source of truth. This blueprint remains the product source of truth.
+
+I recommend keeping this blueprint as our master project specification. We can use it to track implementation progress throughout all 16 levels.&#x20;
+
+I can also review your project milestones weekly and identify the next implementation tasks as you progress.
+
+🛠️Weekly AI Interview project reviewTap to set up
