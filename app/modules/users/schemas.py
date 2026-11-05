@@ -1,5 +1,7 @@
 import uuid
+
 from pydantic import BaseModel, ConfigDict, EmailStr, Field
+
 from app.modules.companies.schemas import CompanyResponse
 
 

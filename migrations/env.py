@@ -1,13 +1,14 @@
 import asyncio
 from logging.config import fileConfig
+
 from alembic import context
 from sqlalchemy import pool
 from sqlalchemy.engine import Connection
 from sqlalchemy.ext.asyncio import async_engine_from_config
 
+import app.database.init_db  # noqa: F401  (registers all models on Base.metadata)
 from app.core.config import settings
 from app.database.base import Base
-import app.database.init_db
 
 config = context.config
 
@@ -15,8 +16,8 @@ if config.config_file_name is not None:
     fileConfig(config.config_file_name)
 
 config.set_main_option(
-    'sqlalchemy.url',
-    settings.DATABASE_URL.replace('%', '%%'),
+    "sqlalchemy.url",
+    settings.DATABASE_URL.replace("%", "%%"),
 )
 
 target_metadata = Base.metadata
