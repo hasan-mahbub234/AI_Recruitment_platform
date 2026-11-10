@@ -7,12 +7,17 @@ from fastapi.middleware.cors import CORSMiddleware
 from sqlalchemy import text
 from sqlalchemy.exc import SQLAlchemyError
 
+# Registers *every* model before the first query, so string references between
+# models (e.g. User.memberships -> "CompanyMembership") can always be resolved.
+import app.database.init_db
 from app.core.config import settings
 from app.core.dependencies import DbSession
 from app.core.exceptions import ServiceUnavailableError, register_exception_handlers
 from app.core.logging import setup_logging
 from app.core.middleware import RequestContextMiddleware
 from app.database.session import engine
+from app.modules.auth.router import router as auth_router
+from app.modules.users.router import router as users_router
 
 logger = logging.getLogger(__name__)
 
@@ -29,7 +34,10 @@ async def lifespan(_: FastAPI) -> AsyncIterator[None]:
 
 def build_api_router() -> APIRouter:
     """All versioned business endpoints. Module routers are included here."""
-    return APIRouter(prefix=API_V1_PREFIX)
+    api_router = APIRouter(prefix=API_V1_PREFIX)
+    api_router.include_router(auth_router)
+    api_router.include_router(users_router)
+    return api_router
 
 
 def create_app() -> FastAPI:
