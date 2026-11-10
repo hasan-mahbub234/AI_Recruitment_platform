@@ -4,7 +4,8 @@ These imports exist only for their side effect of registering the models — the
 "unused" to linters, so `__all__` marks them as intentional. Add new models here.
 """
 
-from app.modules.companies.models import Company
+from app.modules.auth.models import RefreshToken
+from app.modules.companies.models import Company, CompanyMembership
 from app.modules.users.models import User
 
-__all__ = ["Company", "User"]
+__all__ = ["Company", "CompanyMembership", "RefreshToken", "User"]
