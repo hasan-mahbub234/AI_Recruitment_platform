@@ -8,13 +8,17 @@ from app.database.session import AsyncSessionLocal
 
 
 async def get_db() -> AsyncGenerator[AsyncSession]:
-    """One session per request. Services commit; anything uncommitted is rolled back."""
+    """One session per request. Services commit; remaining transactions roll back."""
+
     async with AsyncSessionLocal() as session:
         try:
             yield session
-        except Exception:
+        except BaseException:
             await session.rollback()
             raise
+        finally:
+            if session.in_transaction():
+                await session.rollback()
 
 
 DbSession = Annotated[AsyncSession, Depends(get_db)]
