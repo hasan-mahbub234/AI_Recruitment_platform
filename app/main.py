@@ -17,6 +17,8 @@ from app.core.logging import setup_logging
 from app.core.middleware import RequestContextMiddleware
 from app.database.session import engine
 from app.modules.auth.router import router as auth_router
+from app.modules.companies.router import admin_router as companies_admin_router
+from app.modules.companies.router import router as companies_router
 from app.modules.users.router import router as users_router
 
 logger = logging.getLogger(__name__)
@@ -37,6 +39,8 @@ def build_api_router() -> APIRouter:
     api_router = APIRouter(prefix=API_V1_PREFIX)
     api_router.include_router(auth_router)
     api_router.include_router(users_router)
+    api_router.include_router(companies_router)
+    api_router.include_router(companies_admin_router)
     return api_router
 
 
