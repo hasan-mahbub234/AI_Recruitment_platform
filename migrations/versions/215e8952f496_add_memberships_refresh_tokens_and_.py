@@ -42,6 +42,31 @@ MEMBERSHIP_STATUSES = ("active", "invited", "suspended")
 COMPANY_STATUSES = ("active", "suspended")
 
 
+def _rename_constraint_if_exists(table: str, old: str, new: str) -> None:
+    """Rename only when `old` exists.
+
+    Databases created before the naming convention existed have Postgres' default
+    names (`companies_pkey`). Fresh databases already get conventional names from
+    the first migration, because Alembic applies the target metadata's naming
+    convention to *every* migration it runs. Both must work.
+
+    Note: this conditional was added after the migration was first applied (found by
+    the Step 6 test suite on an empty test DB; approved exception to the "never edit
+    applied migrations" rule). On databases that already have the old names its
+    behaviour is identical.
+    """
+    op.execute(
+        f"""
+        DO $$ BEGIN
+            IF EXISTS (SELECT 1 FROM pg_constraint
+                       WHERE conname = '{old}' AND conrelid = '"{table}"'::regclass) THEN
+                ALTER TABLE "{table}" RENAME CONSTRAINT "{old}" TO "{new}";
+            END IF;
+        END $$;
+        """
+    )
+
+
 def _enum(values: tuple[str, ...], name: str) -> sa.Enum:
     return sa.Enum(*values, name=name, native_enum=False, create_constraint=True, length=32)
 
@@ -66,7 +91,7 @@ def _timestamps() -> list[sa.Column]:
 def upgrade() -> None:
     # 1. Rename existing constraints in place: instant, and uniqueness is never off.
     for table, old, new in CONSTRAINT_RENAMES:
-        op.execute(f'ALTER TABLE "{table}" RENAME CONSTRAINT "{old}" TO "{new}"')
+        _rename_constraint_if_exists(table, old, new)
 
     # 2. companies: new columns. Existing rows get values from server defaults.
     op.add_column(
@@ -199,7 +224,10 @@ def upgrade() -> None:
     )
 
     # 6. Only now, with the data safely copied, remove the old column.
-    op.drop_constraint("users_company_id_fkey", "users", type_="foreignkey")
+    #    The FK is "users_company_id_fkey" on old databases and
+    #    "fk_users_company_id_companies" on fresh ones: normalize, then drop.
+    _rename_constraint_if_exists("users", "users_company_id_fkey", "fk_users_company_id_companies")
+    op.drop_constraint("fk_users_company_id_companies", "users", type_="foreignkey")
     op.drop_column("users", "company_id")
 
 
@@ -237,4 +265,4 @@ def downgrade() -> None:
 
     # 1 ↩ Restore the original constraint names.
     for table, old, new in reversed(CONSTRAINT_RENAMES):
-        op.execute(f'ALTER TABLE "{table}" RENAME CONSTRAINT "{new}" TO "{old}"')
+        _rename_constraint_if_exists(table, new, old)
