@@ -6,7 +6,7 @@ requires-python = ">=3.12"
 [tool.ruff]
 line-length = 100
 target-version = "py312"
-extend-exclude = ["migrations/versions"]
+extend-exclude = ["migrations/versions", "practice.py"]
 
 [tool.ruff.lint]
 select = ["E", "F", "I", "B", "UP", "BLE", "RUF"]
@@ -21,3 +21,25 @@ extend-immutable-calls = [
     "fastapi.Form",
     "fastapi.Header",
 ]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]
+asyncio_mode = "auto"
+# One event loop for the whole run: the test DB engine and its connections live on it.
+asyncio_default_fixture_loop_scope = "session"
+asyncio_default_test_loop_scope = "session"
+addopts = "-ra --strict-markers"
+markers = [
+    "committed: uses real commits on separate connections (concurrency tests); cleaned up afterwards",
+]
+# Warnings are bugs that haven't happened yet (see Step 3, lesson 2).
+filterwarnings = ["error"]
+
+[tool.coverage.run]
+source = ["app"]
+branch = true
+
+[tool.coverage.report]
+show_missing = true
+skip_covered = true
