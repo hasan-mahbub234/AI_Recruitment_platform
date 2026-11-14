@@ -47,7 +47,7 @@ def require_company_permission(
     async def dependency(company_id: uuid.UUID, user: CurrentUser, db: DbSession) -> CompanyContext:
         membership = await CompanyRepository(db).get_membership(company_id, user.id)
         if membership is None or membership.status != MembershipStatus.ACTIVE:
-            raise NotFoundError("Company not found.")
+            raise NotFoundError("Company not found.", code="not_found")
         if membership.company.status == CompanyStatus.SUSPENDED:
             raise ForbiddenError("This company has been suspended.", code="company_suspended")
         if not has_permission(membership.role, permission):
