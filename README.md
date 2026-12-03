@@ -380,3 +380,5 @@ AI features are intentionally added only after the matching roadmap level. This 
 - The permission matrix lives only in `app/common/permissions.py`
 - Raise `AppError` subclasses instead of raw HTTP exceptions
 - Never expose password hashes, refresh-token values, or internal database errors
+
+
